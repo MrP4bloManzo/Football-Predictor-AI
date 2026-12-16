@@ -1,0 +1,20 @@
+<!doctype html><html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Predictor AI 2.0</title><link rel="icon" href="/web/favicon.svg"><link rel="stylesheet" href="/web/app.css">
+<header><div><img src="/web/favicon.svg" width="35" alt=""> Football Predictor <b>AI 2.0</b></div><a href="/docs">API ↗</a></header>
+<main>
+<nav><button data-page="calendar">Partidos</button><button data-page="calc">Draftea manual</button><button data-page="models">Rendimiento</button><button data-page="log">Historial</button><button data-page="sources">Fuentes y datos</button></nav>
+<p id="state"></p><p id="error" role="alert"></p>
+<div class="filters"><label>País y liga<select id="league"></select></label><label>Mercado<select id="market"></select></label></div>
+<section id="calendar">
+<h1>Partidos del día</h1>
+<form id="filters"><label>Fecha · Ciudad de México<input id="day" type="date" required></label><label>Equipo<input id="team" placeholder="Todos"></label><label>Orden<select id="order"><option>Probabilidad</option><option>Calidad</option><option>Sensibilidad</option></select></label><button>Consultar</button><button type="button" id="last">Próxima o última fecha</button></form>
+<p>Estimaciones exploratorias. En fechas pasadas se reconstruyen con los resultados de días anteriores. Una probabilidad alta no garantiza el resultado.</p>
+<div id="list"></div><article id="detail" hidden></article>
+</section>
+<section id="calc" hidden><h1>Calculadora manual</h1><p>Introduce la cuota decimal de la selección completa. Para combinar mercados del mismo partido se suman marcadores compatibles. El multiplicador se compara con tu objetivo. Las promociones escritas son solo notas.</p>
+<form id="slip"><label>Partido de la fecha consultada<select required id="game"></select></label><label>Mercados y selecciones · elige uno o varios<select multiple required id="picks" size="6"></select></label>
+<label>Cuota decimal<input required type="number" min="1.001" step="any" id="price"></label><label>Multiplicador<input required type="number" min=".01" step="any" id="multi"></label><label>Objetivo<input type="number" step="any" value="1" id="target"></label><label>Mínimo de selecciones<input type="number" min="1" value="1" id="minimum"></label><label>Mercados permitidos, separados por coma<input id="allowed"></label><label>Promoción o boost<input id="notes"></label><button>Calcular</button></form><article id="answer"></article></section>
+<section id="models" hidden><h1>Validación histórica</h1><p>Evaluación diaria con historial creciente. Menor Brier y pérdida logarítmica indican menor error. Abre cada modelo para consultar su calibración.</p><button id="train">Ejecutar backtest con token</button><div id="performance"></div></section>
+<section id="log" hidden><h1>Pronósticos registrados</h1><div id="history"></div></section>
+<section id="sources" hidden><h1>Fuentes y administración</h1><p>Proveedores públicos sin claves. La sincronización y la importación requieren el token del servidor.</p><form id="admin"><label>Token privado<input type="password" id="token" autocomplete="off"></label><label>Temporada<input id="year" pattern="[0-9]{4}" value="2425"></label><label>Origen<select id="provider"><option>football-data</option><option>OpenFootball</option><option>fixtures</option></select></label><button>Sincronizar</button></form><label>Importar CSV o JSON<input id="file" type="file" accept=".csv,.json"></label><button id="upload">Importar archivo</button> <a id="export" download="partidos.json">Exportar liga en JSON</a><div id="sync"></div></section>
+</main><script src="/web/app.js"></script></html>

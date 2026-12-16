@@ -1,3 +1,7 @@
+# Football Predictor AI 2.0 · plataforma con API
+
+[Instalación, datos reales y despliegue](v2/README.md) · [Pruebas y limitaciones](v2/REPORT.md). El sitio estático anterior se conserva a continuación.
+
 # Football Predictor AI 3.0
 
 Dashboard web estático en español para consultar partidos y generar estimaciones estadísticas exploratorias.

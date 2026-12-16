@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8070:8000"]
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    volumes: ["football:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/providers')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  scheduler:
+    build: .
+    restart: unless-stopped
+    environment:
+      SEASON: ${SEASON:-}
+      LEAGUE: ${LEAGUE:-E0}
+    volumes: ["football:/data"]
+    command: ["python","-u","schedule_jobs.py"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  football:
